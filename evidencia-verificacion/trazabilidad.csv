@@ -1,0 +1,22 @@
+requisito_id,tipo,texto,verificacion,riesgos_mitigados,tiene_codigo_req,tiene_prueba,pruebas_asociadas
+RF-01,funcional,Solicitar un codigo OTP con un correo registrado,prueba,,si,si,"[RF-01] [RF-02] [RNF-09] un OTP correcto inicia sesion; [RF-01] pedir un OTP nuevo invalida el anterior"
+RF-02,funcional,Verificar el OTP e iniciar sesion,prueba,R-01,si,si,"[RF-01] [RF-02] [RNF-09] un OTP correcto inicia sesion; [RF-02] [RNF-08] un OTP incorrecto devuelve 401; [RF-02] el OTP de un correo no sirve para otro correo"
+RF-03,funcional,Consultar inspecciones solo con sesion activa,prueba,,si,si,"[RF-03] las inspecciones solo se entregan con sesion activa"
+RF-04,funcional,Consultar y filtrar el registro de auditoria,prueba,R-04,si,si,"[RF-04] el filtro de la auditoria devuelve solo lo pedido; [RF-04] [RNF-10] solo el rol admin ve la auditoria"
+RF-05,funcional,Cerrar sesion,prueba,R-07,si,si,"[RF-05] cerrar sesion borra la cookie y queda auditado"
+RNF-01,no-funcional (seguridad),OTP de 6 digitos con crypto.randomInt,prueba,R-02,si,si,"[RNF-01] genera codigos de 6 digitos numericos"
+RNF-02,no-funcional (seguridad),OTP guardado como HMAC-SHA256 con sal y secreto,prueba,R-02,si,si,"[RNF-02] el hash no contiene el codigo y solo valida con la sal el correo y el secreto correctos"
+RNF-03,no-funcional (seguridad),OTP vence a los 5 min y es de un solo uso,prueba,R-01,si,si,"[RNF-03] un OTP expirado se rechaza; [RNF-03] un OTP es de un solo uso"
+RNF-04,no-funcional (seguridad),Maximo 3 intentos por codigo,prueba,R-01,si,si,"[RNF-04] maximo N intentos: el siguiente se bloquea"
+RNF-05,no-funcional (seguridad),Rate limiting 5/min por IP y correo con fail-closed,prueba,"R-01,R-03",si,si,"[RNF-05] intento 6 recibe 429; [RNF-05] rotar IP no evade limite; [RNF-05] limite se libera al terminar ventana; [RNF-05] si limitador falla se rechaza 503"
+RNF-06,no-funcional (seguridad),Cada accion deja un evento en audit_log,prueba,R-04,si,si,"[RNF-06] formato invalido devuelve 400 y deja evento; [RNF-06] cada accion deja exactamente un evento"
+RNF-07,no-funcional (seguridad),audit_log de solo insercion,manual,R-05,si,si (parcial),"[RNF-07] almacen no expone modificar ni borrar (test automatico: API); verificacion completa de triggers SQL: manual (sql/kpi.sql punto 4)"
+RNF-08,no-funcional (seguridad),Error generico y respuesta uniforme,prueba,R-06,si,si,"[RNF-08] un OTP incorrecto devuelve 401 con error generico; [RNF-08] respuesta igual para correo registrado e inexistente"
+RNF-09,no-funcional (seguridad),Cookie firmada HttpOnly SameSite=Lax 30 min,prueba,R-07,si,si,"[RNF-09] OTP correcto inicia sesion con cookie HttpOnly SameSite=Lax; [RNF-09] cookie manipulada se rechaza; [RNF-09] sesion expira a 30 min"
+RNF-10,no-funcional (seguridad),Solo admin puede consultar auditoria,prueba,R-08,si,si,"[RNF-10] solo admin ve auditoria; asesor recibe 403"
+RNF-11,no-funcional (seguridad),Al menos 95% de 100 intentos de fuerza bruta bloqueados,prueba,R-01,si,si,"[RNF-11] bloquea al menos 95% de 100 intentos y registra todas las peticiones"
+# --- Soluciones sin catalogo de requisitos ---
+# Solucion 1 (integracion HubSpot): sin requisitos.json ni pruebas. Fuente: find . -name 'requisitos*' y find . -name 'test_*'
+# Solucion 2 (ETL): directorio vacio
+# Solucion 4 (identidades Keycloak): sin requisitos.json ni pruebas
+# Solucion 5 (gobierno datos / ISO 12207): documentos Word; sin requisitos trazables al codigo

@@ -1,0 +1,6 @@
+run_id,workflow_name,event,head_branch,conclusion,status,created_at,updated_at,duration_seconds
+# No hay ejecuciones de GitHub Actions.
+# El directorio .github/workflows/ no existe en el repositorio.
+# Fuente: API GitHub GET /repos/Daniee19/gobierno-tic-carlo/actions/runs → {"total_count":0,"workflow_runs":[]}
+# Verificacion local: ls .github/workflows/ → "No .github/workflows directory"
+# Fecha de consulta: 2026-12-01
